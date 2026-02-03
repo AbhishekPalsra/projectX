@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💘</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 60px 80px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.7rem;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 18px 45px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.25s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    #yesBtn {
+      left: 50%;
+      transform: translateX(-140%);
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: white;
+    }
+
+    #noBtn {
+      left: 50%;
+      transform: translateX(20%);
+      background: #ddd;
+      color: #444;
+      z-index: 10;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.8rem;
+      display: none;
+    }
+
+    .success {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sad-text {
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 id="question">Will you be my Valentine? 💖</h1>
+
+    <div class="buttons" id="btns">
+      <button id="yesBtn">YES 💕</button>
+      <button id="noBtn">NO 🙃</button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const btns = document.getElementById("btns");
+    const question = document.getElementById("question");
+
+    let noClicks = 0;
+
+    // 👇 TEXTS THAT APPEAR INSIDE THE NO BUTTON
+    const noBtnTexts = [
+      "NO 🙃",
+      "Wait… 😢",
+      "Really? 🥺",
+      "This hurts 💔",
+      "Pleaseee 😭",
+      "Last chance 😢",
+      "Okay I give up 😭💔"
+    ];
+
+    const sadTexts = [
+      "Oh no... 💔",
+      "Really? 🥺",
+      "This hurts... 😢",
+      "Please reconsider 😭",
+      "I’m begging now 😭💔",
+      "Last chance 😢"
+    ];
+
+    function moveNoSafely() {
+      noBtn.offsetWidth; // force reflow
+
+      const rect = noBtn.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const padding = 20;
+
+      const maxX = vw - rect.width - padding;
+      const maxY = vh - rect.height - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = Math.max(padding, x) + "px";
+      noBtn.style.top = Math.max(padding, y) + "px";
+      noBtn.style.transform = "none";
+    }
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      // 🔥 CHANGE TEXT INSIDE NO BUTTON
+      const index = Math.min(noClicks, noBtnTexts.length - 1);
+      noBtn.textContent = noBtnTexts[index];
+
+      // Optional sad message below
+      message.style.display = "block";
+      message.className = "message sad-text";
+      message.textContent = sadTexts[Math.min(noClicks - 1, sadTexts.length - 1)];
+
+      moveNoSafely();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.style.display = "none";
+      btns.style.display = "none";
+
+      message.style.display = "block";
+      message.className = "message success";
+      message.innerHTML = "YAYYYYY 💘😍<br>Happy Valentine’s Day 🌹";
+    });
+
+    window.addEventListener("resize", () => {
+      if (noBtn.style.position === "fixed") {
+        moveNoSafely();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
